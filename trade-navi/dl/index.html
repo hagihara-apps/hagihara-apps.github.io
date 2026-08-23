@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>トレードナビ ダウンロード</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 48px 20px;
+    background: #0A1628; color: #E6EDF5;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    text-align: center; line-height: 1.7;
+  }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  .sub { color: #7A9AB0; font-size: 13px; margin: 0 0 32px; }
+  a.store {
+    display: block; max-width: 320px; margin: 12px auto;
+    padding: 15px 20px; border-radius: 10px;
+    background: #5BB8D4; color: #08131F;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+  }
+  .soon {
+    display: block; max-width: 320px; margin: 12px auto;
+    padding: 15px 20px; border-radius: 10px;
+    border: 1px solid #2A4A6F; color: #7A9AB0; font-size: 15px;
+  }
+  .note { color: #7A9AB0; font-size: 12px; margin-top: 32px; }
+  .note a { color: #7A9AB0; }
+</style>
+</head>
+<body>
+
+<h1>トレードナビ</h1>
+<p class="sub">ビットコインのバックテストアプリ</p>
+
+<!-- ===== 更新するのはこの2行だけ ===================================
+     公開されていないストアは空文字 '' のままにしておくと
+     「準備中」と表示され、存在しないURLへ飛ばさない。
+     Google Play: https://play.google.com/store/apps/details?id=com.tradenavi
+     App Store  : 数字のIDが要る（App Store Connect でアプリ登録後に判明）
+                  例 https://apps.apple.com/jp/app/id0000000000
+================================================================= -->
+<script>
+  var PLAY_URL = '';
+  var IOS_URL  = '';
+</script>
+
+<div id="links"></div>
+
+<p class="note">
+  <a href="../">サポート・利用規約・プライバシーポリシー</a>
+</p>
+
+<script>
+(function () {
+  var ua = navigator.userAgent;
+  var isAndroid = /android/i.test(ua);
+  // iPadOS は Macintosh を名乗るため、タッチ点数で見分ける
+  var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+              (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  // 該当するストアが公開済みなら、そのまま転送する。
+  // location.href ではなく replace を使う（ストアから戻ったときに
+  // 転送が再実行されて戻れなくなるのを防ぐ）。
+  if (isAndroid && PLAY_URL) { location.replace(PLAY_URL); return; }
+  if (isIOS && IOS_URL)      { location.replace(IOS_URL);  return; }
+
+  // 転送しなかった場合（PCブラウザ・未公開のストア・判定できない端末）は
+  // 選べるものを並べる。
+  var html = '';
+  html += PLAY_URL
+    ? '<a class="store" href="' + PLAY_URL + '">Google Play で入手</a>'
+    : '<span class="soon">Android版は準備中です</span>';
+  html += IOS_URL
+    ? '<a class="store" href="' + IOS_URL + '">App Store で入手</a>'
+    : '<span class="soon">iOS版は準備中です</span>';
+  document.getElementById('links').innerHTML = html;
+})();
+</script>
+
+<noscript>
+  <p>JavaScript が無効です。お使いの端末のストアで「トレードナビ」を検索してください。</p>
+</noscript>
+
+</body>
+</html>
